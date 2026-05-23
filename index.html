@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Angry Birds Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Matter.js for physics -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <!-- The canvas will be injected here by Matter.js or our custom renderer -->
+        
+        <!-- UI Layer -->
+        <div id="ui-layer">
+            <div id="hud" class="hidden">
+                <div class="score-container">Score: <span id="score">0</span></div>
+                <div class="level-container">Level: <span id="level">1</span></div>
+                <button id="btn-restart" class="hud-btn">Restart ↻</button>
+            </div>
+
+            <!-- Start Menu -->
+            <div id="start-screen" class="overlay">
+                <h1 class="title">ANGRY BIRDS<br><small>Clone</small></h1>
+                <p>Pull back, release, and destroy the pigs!</p>
+                <button id="btn-start" class="primary-btn">PLAY</button>
+            </div>
+
+            <!-- Level Complete Screen -->
+            <div id="win-screen" class="overlay hidden">
+                <h2>Level Cleared!</h2>
+                <div class="stars">⭐⭐⭐</div>
+                <p>Score: <span id="win-score">0</span></p>
+                <button id="btn-next" class="primary-btn">Next Level</button>
+            </div>
+
+            <!-- Level Failed Screen -->
+            <div id="lose-screen" class="overlay hidden">
+                <h2>Level Failed</h2>
+                <p>You ran out of birds!</p>
+                <button id="btn-retry" class="primary-btn">Try Again</button>
+            </div>
+            
+            <!-- Game Completed Screen -->
+            <div id="end-screen" class="overlay hidden">
+                <h2>You Beat The Boss!</h2>
+                <p>Congratulations! You've completed all levels.</p>
+                <p>Total Score: <span id="total-score">0</span></p>
+                <button id="btn-home" class="primary-btn">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
